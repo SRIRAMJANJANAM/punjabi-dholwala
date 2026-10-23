@@ -198,6 +198,22 @@ const galleryImages = [
   },
 ];
 
+const youtubeVideos = [
+  {
+    id: "so_OnMzL4b4",
+    title: "Punjabi Dhol Performance",
+  },
+  {
+    id: "g3tNdRNX4wU",
+    title: "Live Celebration Performance",
+  },
+  {
+    id: "o8AST-NcNos",
+    title: "Wedding Dhol Highlights",
+  },
+];
+
+
 const advantages = [
   {
     icon: FaStar,
@@ -393,6 +409,83 @@ export default function Home() {
           outline: 3px solid #ff9b44;
           outline-offset: 3px;
         }
+          /* YouTube Videos Section */
+.pd-videos {
+  background: #fffaf0;
+}
+
+.pd-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pd-video-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(9, 47, 94, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(9, 47, 94, 0.07);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.pd-video-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px rgba(9, 47, 94, 0.14);
+}
+
+.pd-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #061a32;
+}
+
+.pd-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pd-video-info {
+  padding: 20px;
+}
+
+.pd-video-info h3 {
+  margin: 0;
+  color: var(--navy);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.pd-video-info p {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1000px) {
+  .pd-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .pd-video-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .pd-video-info {
+    padding: 17px;
+  }
+}
         .pd-hero-slide-content {
   opacity: 1;
   visibility: visible;
@@ -1867,6 +1960,55 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* YOUTUBE VIDEOS */}
+<section className="pd-section pd-videos" id="videos">
+  <div className="pd-container">
+    <div className="pd-section-head pd-center pd-reveal-up">
+      <div className="pd-kicker">WATCH OUR PERFORMANCES</div>
+
+      <h2 className="pd-heading">
+        Feel the Beat.
+        <br />
+        <em>Watch the Energy.</em>
+      </h2>
+
+      <p className="pd-section-copy">
+        Experience the excitement of Punjabi dhol performances,
+        wedding celebrations and live entertainment.
+      </p>
+    </div>
+
+    <div className="pd-video-grid">
+      {youtubeVideos.map((video, index) => (
+        <article
+          className="pd-video-card pd-zoom-reveal"
+          key={video.id}
+          style={{ "--pd-delay": `${index * 120}ms` }}
+        >
+          <div className="pd-video-frame">
+            <iframe
+              src={`https://www.youtube.com/embed/${video.id}?autoplay=1&mute=1&playsinline=1&controls=1&rel=0`}
+              title={video.title}
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+
+          <div className="pd-video-info">
+            <h3>{video.title}</h3>
+            <p>
+              Experience the rhythm, tradition and vibrant
+              energy of Punjabi celebrations.
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* GALLERY */}
       <section className="pd-section pd-gallery" id="gallery">
