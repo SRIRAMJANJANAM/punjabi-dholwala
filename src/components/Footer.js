@@ -22,11 +22,35 @@ export default function Footer() {
   ];
 
   const quickLinks = [
-    { label: "Home", path: "/" },
-    { label: "Services", path: "/services" },
-    { label: "Gallery", path: "/gallery" },
-    { label: "Contact Us", path: "/contact" },
-  ];
+  { label: "Home", path: "/" },
+  { label: "Services", path: "/services" },
+  { label: "Gallery", path: "/gallery" },
+  { label: "Contact Us", path: "/contact" },
+
+  // SEO Pages
+  { label: "About Us", path: "/about-dhol-players-pune" },
+  { label: "Dhol Players in Pune", path: "/dhol-players-in-pune" },
+  {
+    label: "Wedding & Sangeet Dhol",
+    path: "/dhol-players-for-wedding-sangeet-pune",
+  },
+  {
+    label: "Festivals & Cultural Events",
+    path: "/dhol-players-for-festival-cultural-events-pune",
+  },
+  {
+    label: "Corporate Events",
+    path: "/dhol-players-for-corporate-events-pune",
+  },
+  {
+    label: "Birthday & Private Celebrations",
+    path: "/dhol-players-for-birthday-private-celebrations-pune",
+  },
+  {
+    label: "Religious & Traditional Ceremonies",
+    path: "/dhol-players-for-religious-traditional-ceremonies-pune",
+  },
+];
 
   const openWhatsApp = () => {
     const message = encodeURIComponent(
