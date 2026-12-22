@@ -1,5 +1,6 @@
 
 import React, { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 
 const PHONE_NUMBER = "919767881122";
 
@@ -214,6 +215,22 @@ function BirthdayPrivateCelebrations() {
 
   return (
     <main className="birthday-page">
+      <Helmet>
+        <title>
+          Dhol Players for Birthday Parties &amp; Private Celebrations in Pune
+        </title>
+
+        <meta
+          name="description"
+          content="Are you looking for professional Dhol Players for Birthday Parties and Private Celebrations in Pune? Punjabi Dholwala brings exciting Punjabi Dhol beats and traditional music to birthday parties, anniversary celebrations, family functions, house parties and special occasions."
+        />
+
+        <link
+          rel="canonical"
+          href="https://www.punjabidholwala.com/dhol-players-for-birthday-private-celebrations-pune"
+        />
+      </Helmet>
+
       <style>{`
         .birthday-page {
           --birthday-navy: #082e5d;
